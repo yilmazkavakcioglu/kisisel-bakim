@@ -3,6 +3,17 @@
   const order = ["home", "plan", "track", "well", "oral", "me"];
   let cur = "home";
 
+  // Tema: "dark" / "light" / "auto" (auto = cihaz ayarını takip eder)
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  KB.applyTheme = () => {
+    const t = KB.S.settings.theme;
+    const dark = t === "dark" || (t !== "light" && !!(mq && mq.matches));
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  };
+  if (mq && mq.addEventListener) mq.addEventListener("change", () => {
+    if (KB.S.settings.theme !== "dark" && KB.S.settings.theme !== "light") KB.applyTheme();
+  });
+
   KB.go = v => { cur = v; scrollTo(0, 0); KB.render(); };
 
   KB.render = () => {
@@ -27,6 +38,7 @@
   document.addEventListener("change", e => dispatch("data-chg", e));
   document.addEventListener("visibilitychange", () => !document.hidden && KB.rem.tick());
 
+  KB.applyTheme();
   KB.render();
   KB.rem.start();
   // Kurulabilir uygulama: yalnızca http(s) üzerinden çalışır (dosyadan açınca atlanır)

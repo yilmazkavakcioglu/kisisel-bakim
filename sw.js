@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma: dosyaları önbelleğe alır. Dosya değişince CACHE adını artır.
-const CACHE = "kb-v3";
+const CACHE = "kb-v4";
 const FILES = ["./", "index.html", "manifest.json", "css/style.css", "icons/icon-192.png", "icons/icon-512.png",
   ...["store", "data", "core", "onboarding", "home", "plan", "track", "wellness", "oral", "profile", "app"].map(n => "js/" + n + ".js")];
 

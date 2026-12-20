@@ -18,6 +18,11 @@
           ${f("p", "weight", "Kilo (kg)", "number", 'inputmode="decimal"')}<p id="bmi" class="muted">${bmi()}</p>
           <p>Cilt tipin: <b>${KB.D.skins[KB.skin()].n}</b></p>
           <button class="btn sm ghost" data-act="retake">Cilt testini yeniden yap</button></section>
+        <section class="card"><h2>Görünüm</h2>
+          <label>Tema<select data-chg="field" data-g="s" data-k="theme">
+            <option value="auto" ${s.theme === "auto" ? "selected" : ""}>Otomatik (telefon ayarına göre)</option>
+            <option value="light" ${s.theme === "light" ? "selected" : ""}>Açık</option>
+            <option value="dark" ${s.theme === "dark" ? "selected" : ""}>Koyu</option></select></label></section>
         <section class="card"><h2>Hatırlatıcılar</h2>
           <label>Bakım hatırlatma sıklığı<select data-chg="field" data-g="s" data-k="freq">
             <option value="2x" ${s.freq === "2x" ? "selected" : ""}>Haftada 2 kez (Sal, Cum)</option>
@@ -34,6 +39,7 @@
   KB.act.field = (d, el) => {
     (d.g === "p" ? KB.S.profile : KB.S.settings)[d.k] = el.value;
     KB.save();
+    if (d.k === "theme") KB.applyTheme();
     const b = document.getElementById("bmi");
     if (b) b.innerHTML = bmi();
   };

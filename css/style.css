@@ -1,7 +1,15 @@
 /* Tema: yumuşak yeşil + mavi. Renkleri değiştirmek için sadece buradaki değişkenler yeterli. */
 :root {
-  --bg: #f1f7f6; --card: #ffffff; --ink: #24363a; --muted: #6f8589;
+  --bg: #f1f7f6; --card: #ffffff; --surface: #ffffff; --ink: #24363a; --muted: #6f8589;
   --green: #5fa8a0; --green-soft: #dcefeb; --blue: #6aa5d6; --blue-soft: #e3eef8; --line: #e3ecea;
+  --green-ink: #2f6b64; --blue-ink: #2d5f8a; --danger-bg: #fbeaea; --danger-ink: #a33;
+}
+/* Karanlık tema: <html data-theme="dark"> (js/app.js içinde KB.applyTheme ayarlar) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121c1e; --card: #1b2a2d; --surface: #1b2a2d; --ink: #e6f0ef; --muted: #93a9ac;
+  --green: #6fb8ae; --green-soft: #1f3b3a; --blue: #8dbfe8; --blue-soft: #1d3142; --line: #2a3d40;
+  --green-ink: #a6dcd4; --blue-ink: #a9d1f2; --danger-bg: #3a2024; --danger-ink: #f0a0a0;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
@@ -18,7 +26,7 @@ p { line-height: 1.45; }
 .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(60, 110, 110, .08); display: block; }
 .card.tip { background: var(--blue-soft); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pill { background: var(--green-soft); color: #2f6b64; border-radius: 99px; padding: 3px 10px; font-size: .8rem; white-space: nowrap; }
+.pill { background: var(--green-soft); color: var(--green-ink); border-radius: 99px; padding: 3px 10px; font-size: .8rem; white-space: nowrap; }
 .pill.ok { background: var(--green); color: #fff; }
 .progress { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; margin: 6px 0; }
 .progress div { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); transition: width .3s; }
@@ -31,14 +39,14 @@ p { line-height: 1.45; }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); margin-top: 1px; }
 label { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 10px; }
 label.task { color: var(--ink); font-size: 1rem; margin-bottom: 0; }
-input:not([type=checkbox]), select { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+input:not([type=checkbox]), select { display: block; width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--surface); color: var(--ink); }
 .btn { display: inline-block; border: 0; border-radius: 12px; padding: 12px 18px; background: var(--green); color: #fff; font: inherit; cursor: pointer; }
-.btn.sm { padding: 8px 14px; font-size: .9rem; } .btn.ghost { background: var(--blue-soft); color: #2d5f8a; } .btn.danger { color: #a33; background: #fbeaea; }
+.btn.sm { padding: 8px 14px; font-size: .9rem; } .btn.ghost { background: var(--blue-soft); color: var(--blue-ink); } .btn.danger { color: var(--danger-ink); background: var(--danger-bg); }
 .btn.file { margin: 6px 0 10px; }
-.opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font: inherit; cursor: pointer; }
+.opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font: inherit; cursor: pointer; }
 .opt:hover, .opt:active { border-color: var(--green); background: var(--green-soft); }
 .water { display: flex; align-items: center; gap: 12px; font-size: 1.2rem; }
-.round { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--blue-soft); color: #2d5f8a; font-size: 1.3rem; cursor: pointer; }
+.round { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--blue-soft); color: var(--blue-ink); font-size: 1.3rem; cursor: pointer; }
 .inline { display: flex; gap: 8px; align-items: center; } .inline input { margin: 0; }
 ol, ul { margin: 4px 0 8px; padding-left: 20px; } li { margin: 3px 0; }
 .wday { display: flex; gap: 12px; padding: 9px 8px; border-radius: 12px; }
@@ -46,7 +54,7 @@ ol, ul { margin: 4px 0 8px; padding-left: 20px; } li { margin: 3px 0; }
 .wday.today { background: var(--green-soft); }
 .seg { display: flex; background: var(--line); border-radius: 12px; padding: 3px; margin-bottom: 14px; }
 .seg button { flex: 1; border: 0; background: none; padding: 9px; border-radius: 10px; font: inherit; cursor: pointer; color: var(--muted); }
-.seg button.on { background: #fff; color: var(--green); font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+.seg button.on { background: var(--surface); color: var(--green); font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
 .gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .gal figure { margin: 0; } .gal img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; }
 .gal figcaption { font-size: .8rem; color: var(--muted); display: flex; justify-content: space-between; }
@@ -63,7 +71,7 @@ input[type=checkbox] { flex: none; }
 .chips { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
 main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 nav button { flex: 1; max-width: 90px; border: 0; background: none; padding: 8px 2px; font-size: .68rem; color: var(--muted); cursor: pointer; }
 nav button i { display: block; font-style: normal; font-size: 1.3rem; }
 nav button.on { color: var(--green); font-weight: 600; }
