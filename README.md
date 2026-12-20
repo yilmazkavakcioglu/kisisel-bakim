@@ -15,3 +15,8 @@ Veriler tarayıcıda saklanır (localStorage + IndexedDB); sunucu gerekmez.
 
 ## Bilinen sınırlar
 Hatırlatıcılar uygulama açıkken çalışır. Kapalıyken bildirim için PWA/sunucu gerekir.
+
+## Telefona kurma (uygulama modu)
+`manifest.json`, `sw.js` ve `icons/` hazır. Kurulum ve çevrimdışı çalışma için uygulamanın
+https adresinden açılması gerekir (ör. GitHub Pages). Dosyadan açınca normal web sayfası gibi çalışır.
+Spor takibi ayrı uygulamada olacak; burada sadece adım sayar ve basit egzersizler var.

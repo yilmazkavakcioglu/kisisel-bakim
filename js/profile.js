@@ -24,6 +24,7 @@
             <option value="3x" ${s.freq === "3x" ? "selected" : ""}>Haftada 3 kez (Pzt, Çar, Cum)</option>
             <option value="daily" ${s.freq === "daily" ? "selected" : ""}>Her gün</option></select></label>
           ${f("s", "time", "Bakım hatırlatma saati", "time")}${f("s", "brushAM", "Sabah fırçalama saati", "time")}${f("s", "brushPM", "Akşam fırçalama saati", "time")}
+          ${f("s", "stepGoal", "Günlük adım hedefi", "number", 'inputmode="numeric"')}
           <button class="btn sm" data-act="notif">${notifOK && s.notif ? "Bildirimler açık ✓" : "Bildirimleri aç"}</button>
           <p class="muted">Bildirimler uygulama açıkken gelir. Kapalıyken bildirim için uygulamanın telefona kurulabilir hale getirilmesi gerekir.</p></section>
         <section class="card"><button class="btn sm ghost danger" data-act="reset">Tüm verileri sıfırla</button></section>`;

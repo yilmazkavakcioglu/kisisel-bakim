@@ -3,8 +3,10 @@
   --bg: #f1f7f6; --card: #ffffff; --ink: #24363a; --muted: #6f8589;
   --green: #5fa8a0; --green-soft: #dcefeb; --blue: #6aa5d6; --blue-soft: #e3eef8; --line: #e3ecea;
 }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+button, label.task, .opt { touch-action: manipulation; }
+body { margin: 0; min-height: 100dvh; padding-top: env(safe-area-inset-top); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
 main { max-width: 520px; margin: 0 auto; padding: 18px 16px 96px; }
 main.center { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 12px; }
 h1 { margin: 0; font-size: 1.6rem; color: var(--green); }
@@ -50,6 +52,17 @@ ol, ul { margin: 4px 0 8px; padding-left: 20px; } li { margin: 3px 0; }
 .gal figcaption { font-size: .8rem; color: var(--muted); display: flex; justify-content: space-between; }
 .x { border: 0; background: none; color: var(--muted); cursor: pointer; }
 .owk { align-items: center; border-bottom: 1px solid var(--line); } .owk .task { border: 0; flex: 1; }
+/* mobil ince ayar: iOS'ta 16px altı yazı alanı yakınlaştırır; dokunma alanları en az ~44px */
+input:not([type=checkbox]), select { font-size: 16px; min-height: 44px; }
+.btn, .opt, .seg button { min-height: 44px; }
+.btn.sm { min-height: 40px; }
+input[type=checkbox] { flex: none; }
+.task { min-height: 48px; align-items: center; }
+.center-t { text-align: center; }
+.big { font-size: 3rem; font-weight: 700; color: var(--green); line-height: 1.1; }
+.chips { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 nav button { flex: 1; max-width: 90px; border: 0; background: none; padding: 8px 2px; font-size: .68rem; color: var(--muted); cursor: pointer; }
 nav button i { display: block; font-style: normal; font-size: 1.3rem; }

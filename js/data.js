@@ -1,4 +1,4 @@
-// Tüm içerik burada: yeni öneri/tarif/egzersiz eklemek için sadece bu dosyayı düzenle.
+﻿// Tüm içerik burada: yeni öneri/tarif/egzersiz eklemek için sadece bu dosyayı düzenle.
 KB.D = {
   skins: {
     oily: { n: "Yağlı", d: "Fazla sebum üretiyor. Hafif, yağsız ürünler ve düzenli temizlik iyi gelir." },
@@ -84,11 +84,7 @@ KB.D = {
     { id: "e2", n: "Squat", met: 5, min: 4, how: "Ayaklar omuz genişliği, kalçayı geriye ver, dizler ayak ucunu geçmesin. 15 tekrar x 3." },
     { id: "e3", n: "Şınav", met: 3.8, min: 3, how: "Eller omuz hizası, vücut düz. Zorsa dizlerinin üzerinde yap. 10 tekrar x 3." },
     { id: "e4", n: "Plank", met: 3, min: 2, how: "Dirsekler omuz altında, karın sıkı. 30 sn x 3 set, aralarda 20 sn dinlen." },
-    { id: "e5", n: "Lunge (ileri adım)", met: 4, min: 4, how: "Büyük adım at, arka diz yere yaklaşsın. Her bacak 10 tekrar x 2." },
     { id: "e6", n: "Mekik", met: 3.8, min: 3, how: "Eller göğüste, boynu çekmeden karından kalk. 15 tekrar x 3." },
-    { id: "e7", n: "Yerinde koşu", met: 8, min: 5, how: "Dizleri belden yukarı kaldır, kollar koşar gibi sallanır." },
-    { id: "e8", n: "Dağ tırmanışı", met: 8, min: 3, how: "Şınav pozisyonunda dizleri sırayla göğse çek. 30 sn x 3 set." },
-    { id: "e9", n: "Köprü (kalça kaldırma)", met: 3, min: 3, how: "Sırtüstü yat, dizler bükülü, kalçayı yukarı kaldır. 15 tekrar x 3." },
     { id: "e10", n: "Germe ve esneme", met: 2.3, min: 5, how: "Boyun, omuz, hamstring ve bel için 20-30 sn tutan yavaş hareketler." },
   ],
 
@@ -123,3 +119,4 @@ KB.D = {
     "Tıraş bıçağını 5-7 tıraşta bir değiştir.",
   ],
 };
+

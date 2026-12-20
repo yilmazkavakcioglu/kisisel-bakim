@@ -29,4 +29,6 @@
 
   KB.render();
   KB.rem.start();
+  // Kurulabilir uygulama: yalnızca http(s) üzerinden çalışır (dosyadan açınca atlanır)
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
