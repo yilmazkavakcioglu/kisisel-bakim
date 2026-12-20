@@ -2,8 +2,8 @@
 // (Kapsamlı spor takibi ayrı uygulamada olacak; burada sadece temel hareket.)
 (function () {
   let tab = "st", sensor = null;
-  const kcal = e => Math.round((e.met * 3.5 * KB.weight()) / 200 * e.min);
-  const stepKcal = n => Math.round(n * 0.0005 * KB.weight());
+  const kcal = e => KB.exKcal(e);
+  const stepKcal = n => KB.stepKcal(n);
   const goal = () => parseInt(KB.S.settings.stepGoal) || 8000;
 
   KB.views.well = {
@@ -15,14 +15,17 @@
       if (tab === "dt") {
         return head + `<p class="muted">${KB.esc(KB.D.detoxNote)}</p>` + KB.D.detox.map(r => `
           <section class="card"><h2>${KB.esc(r.n)}</h2>
-          <ul>${r.i.map(x => `<li>${KB.esc(x)}</li>`).join("")}</ul><p>${KB.esc(r.s)}</p></section>`).join("");
+          <ul>${r.i.map(x => `<li>${KB.esc(x)}</li>`).join("")}</ul><p>${KB.esc(r.s)}</p>
+          ${r.b ? `<div class="why"><b>Neye iyi gelir</b><p>${KB.esc(r.b)}</p></div>` : ""}
+          ${r.r ? `<div class="why"><b>Ne beklemeli</b><p>${KB.esc(r.r)}</p></div>` : ""}
+          ${r.u ? `<div class="why warn"><b>Dikkat</b><p>${KB.esc(r.u)}</p></div>` : ""}</section>`).join("");
       }
       if (tab === "st") {
         const n = KB.day().steps || 0, g = goal(), pct = Math.min(100, (n / g) * 100);
         return head + `<section class="card center-t"><div class="big">${n.toLocaleString("tr-TR")}</div>
           <p class="muted">adım · hedef ${g.toLocaleString("tr-TR")}</p>
           ${KB.bar("steps", Math.round(pct))}
-          <p class="muted">≈ ${(n * 0.00075).toFixed(1)} km · ≈ ${stepKcal(n)} kcal</p>
+          <p class="muted">≈ ${KB.stepKm(n).toFixed(1)} km · ≈ ${stepKcal(n)} kcal</p>
           <div class="chips"><button class="btn sm ghost" data-act="steps" data-d="-100">−100</button>
           <button class="btn sm" data-act="steps" data-d="100">+100</button>
           <button class="btn sm" data-act="steps" data-d="1000">+1000</button></div>
@@ -35,7 +38,7 @@
       const done = KB.day().ex;
       const total = KB.D.exercises.filter(e => done.includes(e.id)).reduce((s, e) => s + kcal(e), 0);
       return head + `<section class="card"><div class="row"><h2>Bugün</h2><span class="pill">🔥 ${total} kcal</span></div>
-        <p class="muted">Kalori, kilona (${KB.weight()} kg) göre yaklaşık hesaplanır.</p></section>` +
+        <p class="muted">Kalori; boy, kilo ve yaşından hesaplanan dinlenme enerjine göre, hareketin eklediği yaklaşık değerdir. Setler arası dinlenme de hesaba katıldı.${KB.S.profile.age ? "" : " Yaşını Profil'e girersen daha doğru olur."}</p></section>` +
         `<p class="muted">Ağrı ya da baş dönmesi hissedersen dur. Sağlık sorunun varsa başlamadan önce doktoruna danış.</p>` +
         KB.D.exercises.map(e => `<section class="card ex ${done.includes(e.id) ? "done" : ""}">
           <label class="task ${done.includes(e.id) ? "done" : ""}">

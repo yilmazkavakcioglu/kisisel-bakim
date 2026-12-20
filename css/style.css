@@ -1,9 +1,10 @@
 /* Tema: yumuşak yeşil + mavi, sağlık/bakım hissi. Renkler için sadece buradaki değişkenler yeterli. */
 :root {
-  --bg: #ecf8f2; --card: #ffffff; --surface: #ffffff; --ink: #1c3530; --muted: #628078;
-  --green: #28b47a; --green-soft: #d3f3e3; --blue: #4ea7dd; --blue-soft: #dcedf9; --line: #dcebe4; --line-strong: #b8d9c9;
-  --green-ink: #12714d; --blue-ink: #2b5f8c; --danger-bg: #fbeaea; --danger-ink: #a33;
-  --hero-a: #1fbf86; --hero-b: #3fa2dd; --nav-bg: rgba(255, 255, 255, .9);
+  --bg: #effcf3; --card: #ffffff; --surface: #ffffff; --ink: #1c3530; --muted: #5f8576;
+  --green: #3fd08c; --green-soft: #d9f9e8; --blue: #58b5ea; --blue-soft: #e0f2fb; --line: #dff3e7; --line-strong: #bde6d0;
+  --green-ink: #127a52; --blue-ink: #2b5f8c; --danger-bg: #fbeaea; --danger-ink: #a33;
+  --hero-a: #9cf0c0; --hero-b: #8fe0f0; --hero-ink: #0c4a34; --ring-bg: rgba(12, 74, 52, .15); --leaf: rgba(255, 255, 255, .7); --pill-glass: rgba(255, 255, 255, .6);
+  --btn-a: #2bc080; --btn-b: #2fa9d8; --nav-bg: rgba(255, 255, 255, .9);
   --shadow: 0 6px 24px rgba(60, 120, 120, .12); --ease: cubic-bezier(.2, .7, .2, 1);
 }
 /* Karanlık tema: <html data-theme="dark"> (js/app.js içinde KB.applyTheme ayarlar) */
@@ -12,7 +13,8 @@
   --bg: #0e1b17; --card: #172823; --surface: #172823; --ink: #e4f1ec; --muted: #8fb0a4;
   --green: #3fd09a; --green-soft: #1b3d31; --blue: #7ec0ee; --blue-soft: #1d3142; --line: #24392f; --line-strong: #3a5649;
   --green-ink: #9fe6c8; --blue-ink: #a9d1f2; --danger-bg: #3a2024; --danger-ink: #f0a0a0;
-  --hero-a: #17896a; --hero-b: #2a6a98; --nav-bg: rgba(24, 38, 41, .9); --shadow: 0 6px 24px rgba(0, 0, 0, .4);
+  --hero-a: #17896a; --hero-b: #2a6a98; --hero-ink: #ffffff; --ring-bg: rgba(255, 255, 255, .28); --leaf: rgba(255, 255, 255, .2); --pill-glass: rgba(255, 255, 255, .22);
+  --btn-a: #1f9c73; --btn-b: #2f78ab; --nav-bg: rgba(24, 38, 41, .9); --shadow: 0 6px 24px rgba(0, 0, 0, .4);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
@@ -39,20 +41,20 @@ p { line-height: 1.45; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pill { background: var(--green-soft); color: var(--green-ink); border-radius: 99px; padding: 4px 11px; font-size: .8rem; white-space: nowrap; font-weight: 600; }
 .pill.ok { background: var(--green); color: #fff; }
-.pill.glass { background: rgba(255, 255, 255, .22); color: #fff; backdrop-filter: blur(4px); }
+.pill.glass { background: var(--pill-glass); color: var(--hero-ink); backdrop-filter: blur(4px); }
 .banner { background: var(--blue-soft); border: 1px solid var(--blue); border-radius: 16px; padding: 11px 14px; margin-bottom: 14px; animation: rise .5s var(--ease) both; }
 
 /* ana ekran üst kartı */
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 20px; border-radius: 28px; color: #fff; position: relative; overflow: hidden;
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 20px; border-radius: 28px; color: var(--hero-ink); position: relative; overflow: hidden;
   background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); box-shadow: var(--shadow); margin-bottom: 16px; }
 .hero::after { content: ""; position: absolute; width: 190px; height: 190px; right: -60px; top: -70px; border-radius: 50%; background: rgba(255, 255, 255, .13); animation: drift 7s ease-in-out infinite; }
-.hero h1 { background: none; color: #fff; -webkit-text-fill-color: #fff; }
-.hero .muted { color: rgba(255, 255, 255, .88); margin: 4px 0 10px; }
+.hero h1 { background: none; color: var(--hero-ink); -webkit-text-fill-color: var(--hero-ink); }
+.hero .muted { color: var(--hero-ink); opacity: .8; margin: 4px 0 10px; }
 .hero > * { position: relative; z-index: 1; }
 .ring { position: relative; width: 92px; height: 92px; flex: none; }
 .ring svg { transform: rotate(-90deg); display: block; }
-.ring .bg { stroke: rgba(255, 255, 255, .28); }
-.ring .fg { stroke: #fff; stroke-linecap: round; transition: stroke-dashoffset .9s var(--ease); }
+.ring .bg { stroke: var(--ring-bg); }
+.ring .fg { stroke: var(--hero-ink); stroke-linecap: round; transition: stroke-dashoffset .9s var(--ease); }
 .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.15rem; }
 
 /* ilerleme çubuğu */
@@ -78,7 +80,7 @@ input:not([type=checkbox]), select { display: block; width: 100%; margin-top: 4p
 input:not([type=checkbox]):focus, select:focus { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
 
 /* düğmeler */
-.btn { display: inline-block; border: 0; border-radius: 14px; padding: 12px 20px; min-height: 46px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, box-shadow .2s; box-shadow: 0 4px 12px rgba(80, 150, 150, .25); }
+.btn { display: inline-block; border: 0; border-radius: 14px; padding: 12px 20px; min-height: 46px; background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, box-shadow .2s; box-shadow: 0 4px 12px rgba(80, 150, 150, .25); }
 .btn.sm { padding: 8px 14px; font-size: .9rem; min-height: 40px; }
 .btn.ghost { background: var(--blue-soft); color: var(--blue-ink); box-shadow: none; }
 .btn.danger { color: var(--danger-ink); background: var(--danger-bg); box-shadow: none; }
@@ -126,13 +128,13 @@ nav svg { width: 24px; height: 24px; display: block; margin: 0 auto 2px; fill: n
 nav button.on { color: var(--green-ink); background: var(--green-soft); font-weight: 600; }
 nav button.on svg { transform: translateY(-1px) scale(1.15); }
 
-.toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; padding: 12px 20px; border-radius: 18px; box-shadow: var(--shadow); z-index: 20; font-weight: 600; animation: toast 2.8s var(--ease) both; white-space: nowrap; }
+.toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); color: #fff; padding: 12px 20px; border-radius: 18px; box-shadow: var(--shadow); z-index: 20; font-weight: 600; animation: toast 2.8s var(--ease) both; white-space: nowrap; }
 
 /* yaprak süsleri: kart başlıklarında ve ana ekran kartında */
 .card > h2::before, .card > .row > h2::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--green); border-radius: 0 100% 0 100%; transform: rotate(-8deg); }
-.hero > .leaf { position: absolute; z-index: 0; fill: rgba(255, 255, 255, .2); transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.hero > .leaf { position: absolute; z-index: 0; fill: var(--leaf); transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
 .hero > .l1 { width: 54px; right: 118px; bottom: -6px; }
-.hero > .l2 { width: 34px; right: 22px; bottom: 6px; animation-delay: -2s; fill: rgba(255, 255, 255, .28); }
+.hero > .l2 { width: 34px; right: 22px; bottom: 6px; animation-delay: -2s; }
 .hero > .l3 { width: 26px; left: 46%; top: 8px; animation-delay: -3.5s; }
 @keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
 
@@ -147,6 +149,14 @@ nav button.on svg { transform: translateY(-1px) scale(1.15); }
 .exbody ol { margin: 0; padding-left: 18px; font-size: .88rem; line-height: 1.4; }
 .exbody li { margin: 0 0 5px; }
 @media (max-width: 380px) { .exbody { flex-direction: column; align-items: stretch; } .fig { width: 100%; height: 150px; } }
+
+/* detoks: neye iyi gelir / ne beklemeli, özel bakım satırları */
+.why { background: var(--green-soft); border-radius: 14px; padding: 9px 12px; margin-top: 8px; }
+.why b { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--green-ink); }
+.why p { margin: 3px 0 0; font-size: .9rem; }
+.why.warn { background: var(--blue-soft); } .why.warn b { color: var(--blue-ink); }
+.sp { padding: 10px 0; border-bottom: 1px solid var(--line); } .sp:last-child { border-bottom: 0; }
+.sp .muted { margin: 4px 0 0; } .sp.off { opacity: .45; }
 
 /* animasyonlar: sadece ekran değişince kartlar sırayla yükselir */
 .enter > * { animation: rise .55s var(--ease) both; }

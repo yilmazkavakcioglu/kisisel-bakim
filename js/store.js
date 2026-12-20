@@ -3,7 +3,7 @@ window.KB = { views: {}, act: {}, D: {} };
 (function () {
   const KEY = "kb-bakim-v2";
   const def = {
-    profile: { name: "", height: "", weight: "", skin: "", done: false },
+    profile: { name: "", height: "", weight: "", age: "", skin: "", done: false },
     settings: { freq: "3x", time: "20:00", brushAM: "08:00", brushPM: "21:00", notif: false, stepGoal: 8000, theme: "auto" },
     log: {},      // { "2026-12-20": { tasks:[], water:0, ex:[], oral:[] } }
     month: {},    // { "2026-12": [taskId,...] }

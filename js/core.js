@@ -4,6 +4,16 @@
 
   KB.skin = () => S.profile.skin || "normal";
 
+  // Kalori: kişisel dinlenme enerjisi (Mifflin-St Jeor, erkek) × (MET − 1) = hareketin eklediği enerji.
+  // Yaş boşsa 30, boy boşsa 175 cm, kilo boşsa 75 kg varsayılır.
+  KB.age = () => parseInt(S.profile.age) || 30;
+  KB.height = () => parseFloat(S.profile.height) || 175;
+  KB.rmr = () => 10 * KB.weight() + 6.25 * KB.height() - 5 * KB.age() + 5; // kcal/gün
+  KB.exKcal = e => Math.round(Math.max(0, e.met - 1) * (KB.rmr() / 24) * ((e.min * (e.eff || 1)) / 60));
+  // Adım: adım boyu ≈ boy × 0,415; yürüyüşün net maliyeti ≈ 0,5 kcal/kg/km
+  KB.stepKm = n => n * (0.415 * KB.height()) / 100000;
+  KB.stepKcal = n => Math.round(KB.stepKm(n) * KB.weight() * 0.5);
+
   // Verilen gün için görev listesi (cilt tipine ve haftanın gününe göre)
   KB.tasksFor = (d = new Date()) => {
     const sk = KB.skin(), r = KB.D.routine[sk], t = [];

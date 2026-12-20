@@ -15,7 +15,7 @@
       const f = (g, k, label, type, extra = "") => `<label>${label}<input type="${type}" ${extra} value="${KB.esc((g === "p" ? p : s)[k])}" data-chg="field" data-g="${g}" data-k="${k}"></label>`;
       return `<header><h1>Profil</h1></header>
         <section class="card"><h2>Bilgilerim</h2>${f("p", "name", "Ad", "text")}${f("p", "height", "Boy (cm)", "number", 'inputmode="numeric"')}
-          ${f("p", "weight", "Kilo (kg)", "number", 'inputmode="decimal"')}<p id="bmi" class="muted">${bmi()}</p>
+          ${f("p", "weight", "Kilo (kg)", "number", 'inputmode="decimal"')}${f("p", "age", "Yaş (kalori hesabını daha doğru yapar)", "number", 'inputmode="numeric"')}<p id="bmi" class="muted">${bmi()}</p>
           <p>Cilt tipin: <b>${KB.D.skins[KB.skin()].n}</b></p>
           <button class="btn sm ghost" data-act="retake">Cilt testini yeniden yap</button></section>
         <section class="card"><h2>Görünüm</h2>

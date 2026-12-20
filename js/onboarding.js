@@ -19,7 +19,8 @@
       root.innerHTML = `<main><h2>Cilt tipin: ${sk.n}</h2><p>${KB.esc(sk.d)}</p>
         <div class="card"><label>Adın<input id="obName" placeholder="İsteğe bağlı" value="${KB.esc(p.name)}"></label>
         <label>Boy (cm)<input id="obH" type="number" inputmode="numeric" placeholder="175" value="${KB.esc(p.height)}"></label>
-        <label>Kilo (kg)<input id="obW" type="number" inputmode="decimal" placeholder="75" value="${KB.esc(p.weight)}"></label></div>
+        <label>Kilo (kg)<input id="obW" type="number" inputmode="decimal" placeholder="75" value="${KB.esc(p.weight)}"></label>
+        <label>Yaş (kalori hesabı için)<input id="obA" type="number" inputmode="numeric" placeholder="30" value="${KB.esc(p.age)}"></label></div>
         <button class="btn" data-act="obDone">Planımı oluştur</button></main>`;
     }
   };
@@ -37,6 +38,7 @@
     p.name = document.getElementById("obName").value.trim();
     p.height = document.getElementById("obH").value;
     p.weight = document.getElementById("obW").value;
+    p.age = document.getElementById("obA").value;
     p.done = true;
     step = -1; answers = [];
     KB.save(); KB.go("home");
