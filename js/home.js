@@ -1,6 +1,7 @@
 // Bugün ekranı: günlük görevler, su, seri, günün ipucu
 (function () {
   const WATER_GOAL = 8;
+  const LEAF = '<svg class="LEAF" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36C4 16 16 4 36 4c0 20-12 32-32 32z"/></svg>';
 
   KB.views.home = {
     label: "Bugün", icon: "🏠",
@@ -22,7 +23,7 @@
         <header class="hero"><div><h1>Merhaba${S.profile.name ? " " + KB.esc(S.profile.name) : ""}</h1>
           <p class="muted">${now.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })} · ${sk.n} cilt</p>
           <span class="pill glass">🔥 ${KB.streak()} gün seri</span></div>
-          ${KB.ring("day", pct, pct + "%")}</header>
+          ${KB.ring("day", pct, pct + "%")}${LEAF.replace("LEAF", "leaf l1")}${LEAF.replace("LEAF", "leaf l2")}${LEAF.replace("LEAF", "leaf l3")}</header>
         <div id="banner" class="banner" hidden></div>
         <section class="card">
           <div class="row"><h2>Bugünün bakımı</h2><span class="pill">${pr.n} / ${pr.total}</span></div>

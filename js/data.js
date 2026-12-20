@@ -90,12 +90,18 @@ KB.D = {
 
   // met: yoğunluk katsayısı. kcal = met × 3,5 × kilo / 200 × dakika
   exercises: [
-    { id: "e1", n: "Zıplama hareketi (jumping jack)", met: 8, min: 3, how: "Ayaklar bitişik başla, zıplayarak aç, kollar yukarı. Hızlı ve düzenli tekrarla." },
-    { id: "e2", n: "Squat", met: 5, min: 4, how: "Ayaklar omuz genişliği, kalçayı geriye ver, dizler ayak ucunu geçmesin. 15 tekrar x 3." },
-    { id: "e3", n: "Şınav", met: 3.8, min: 3, how: "Eller omuz hizası, vücut düz. Zorsa dizlerinin üzerinde yap. 10 tekrar x 3." },
-    { id: "e4", n: "Plank", met: 3, min: 2, how: "Dirsekler omuz altında, karın sıkı. 30 sn x 3 set, aralarda 20 sn dinlen." },
-    { id: "e6", n: "Mekik", met: 3.8, min: 3, how: "Eller göğüste, boynu çekmeden karından kalk. 15 tekrar x 3." },
-    { id: "e10", n: "Germe ve esneme", met: 2.3, min: 5, how: "Boyun, omuz, hamstring ve bel için 20-30 sn tutan yavaş hareketler." },
+    { id: "e1", n: "Zıplama hareketi (jumping jack)", met: 8, min: 3, how: "Ayaklar bitişik başla, zıplayarak aç, kollar yukarı. Hızlı ve düzenli tekrarla.",
+      steps: ["Ayakların bitişik, kolların yanında dik dur.", "Zıplayarak ayaklarını omuzlarından geniş aç, kollarını başının üstüne kaldır.", "Tekrar zıplayarak başlangıç duruşuna dön.", "Nefesini düzenli tut. 30 saniye x 3 set yap."] },
+    { id: "e2", n: "Squat", met: 5, min: 4, how: "Ayaklar omuz genişliği, kalçayı geriye ver, dizler ayak ucunu geçmesin. 15 tekrar x 3.",
+      steps: ["Ayakların omuz genişliğinde, kollar önde dur.", "Oturur gibi kalçanı geriye ve aşağı ver.", "Dizlerin ayak uçlarını geçmesin, sırtın dik kalsın.", "Topuklarından iterek ayağa kalk. 15 tekrar x 3 set."] },
+    { id: "e3", n: "Şınav", met: 3.8, min: 3, how: "Eller omuz hizası, vücut düz. Zorsa dizlerinin üzerinde yap. 10 tekrar x 3.",
+      steps: ["Elleri omuz genişliğinde yere koy, vücudun baştan topuğa düz olsun.", "Dirsekleri bükerek göğsünü yere yaklaştır.", "Yerden iterek kollarını düzelt. Karnını sıkı tut.", "Zorsa dizlerini yere koyarak yap. 10 tekrar x 3 set."] },
+    { id: "e4", n: "Plank", met: 3, min: 2, how: "Dirsekler omuz altında, karın sıkı. 30 sn x 3 set, aralarda 20 sn dinlen.",
+      steps: ["Önkollarını yere koy, dirsekler tam omuzlarının altında olsun.", "Ayak uçlarına yüklen, vücudun düz bir çizgi olsun.", "Karnını ve kalçanı sıkı tut, belini çökertme.", "30 saniye bekle, 20 saniye dinlen. 3 set yap."] },
+    { id: "e6", n: "Mekik", met: 3.8, min: 3, how: "Eller göğüste, boynu çekmeden karından kalk. 15 tekrar x 3.",
+      steps: ["Sırtüstü yat, dizlerini bük, ayak tabanların yerde olsun.", "Ellerini göğsünde çapraz tut ya da kulak hizasına koy.", "Boynunu çekmeden karın kaslarınla omuzlarını yerden kaldır.", "Yavaşça in. 15 tekrar x 3 set."] },
+    { id: "e10", n: "Germe ve esneme", met: 2.3, min: 5, how: "Boyun, omuz, hamstring ve bel için 20-30 sn tutan yavaş hareketler.",
+      steps: ["Ayakların omuz genişliğinde, dizlerin hafif bükük dur.", "Nefes verirken yavaşça öne doğru eğil, kollar serbest sarksın.", "Arka bacaklarında hafif bir gerilme hissedince 20-30 saniye bekle.", "Yavaşça doğrul. Boyun ve omuzlar için de aynısını yap. Toplam 5 dk."] },
   ],
 
   oralWeekly: [

@@ -1,18 +1,18 @@
 /* Tema: yumuşak yeşil + mavi, sağlık/bakım hissi. Renkler için sadece buradaki değişkenler yeterli. */
 :root {
-  --bg: #eef6f5; --card: #ffffff; --surface: #ffffff; --ink: #1f3438; --muted: #6a8387;
-  --green: #4fa89c; --green-soft: #d9efeb; --blue: #6aa5d6; --blue-soft: #e1edf8; --line: #e1ebe9; --line-strong: #c3d8d5;
-  --green-ink: #2b655e; --blue-ink: #2d5f8a; --danger-bg: #fbeaea; --danger-ink: #a33;
-  --hero-a: #52b0a2; --hero-b: #6aa5d6; --nav-bg: rgba(255, 255, 255, .88);
+  --bg: #ecf8f2; --card: #ffffff; --surface: #ffffff; --ink: #1c3530; --muted: #628078;
+  --green: #28b47a; --green-soft: #d3f3e3; --blue: #4ea7dd; --blue-soft: #dcedf9; --line: #dcebe4; --line-strong: #b8d9c9;
+  --green-ink: #12714d; --blue-ink: #2b5f8c; --danger-bg: #fbeaea; --danger-ink: #a33;
+  --hero-a: #1fbf86; --hero-b: #3fa2dd; --nav-bg: rgba(255, 255, 255, .9);
   --shadow: 0 6px 24px rgba(60, 120, 120, .12); --ease: cubic-bezier(.2, .7, .2, 1);
 }
 /* Karanlık tema: <html data-theme="dark"> (js/app.js içinde KB.applyTheme ayarlar) */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1a1c; --card: #182629; --surface: #182629; --ink: #e6f0ef; --muted: #93a9ac;
-  --green: #6fb8ae; --green-soft: #1f3b3a; --blue: #8dbfe8; --blue-soft: #1d3142; --line: #263a3d; --line-strong: #3b5256;
-  --green-ink: #a6dcd4; --blue-ink: #a9d1f2; --danger-bg: #3a2024; --danger-ink: #f0a0a0;
-  --hero-a: #2f7d74; --hero-b: #2f5f8c; --nav-bg: rgba(24, 38, 41, .9); --shadow: 0 6px 24px rgba(0, 0, 0, .4);
+  --bg: #0e1b17; --card: #172823; --surface: #172823; --ink: #e4f1ec; --muted: #8fb0a4;
+  --green: #3fd09a; --green-soft: #1b3d31; --blue: #7ec0ee; --blue-soft: #1d3142; --line: #24392f; --line-strong: #3a5649;
+  --green-ink: #9fe6c8; --blue-ink: #a9d1f2; --danger-bg: #3a2024; --danger-ink: #f0a0a0;
+  --hero-a: #17896a; --hero-b: #2a6a98; --nav-bg: rgba(24, 38, 41, .9); --shadow: 0 6px 24px rgba(0, 0, 0, .4);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
@@ -127,6 +127,26 @@ nav button.on { color: var(--green-ink); background: var(--green-soft); font-wei
 nav button.on svg { transform: translateY(-1px) scale(1.15); }
 
 .toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; padding: 12px 20px; border-radius: 18px; box-shadow: var(--shadow); z-index: 20; font-weight: 600; animation: toast 2.8s var(--ease) both; white-space: nowrap; }
+
+/* yaprak süsleri: kart başlıklarında ve ana ekran kartında */
+.card > h2::before, .card > .row > h2::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--green); border-radius: 0 100% 0 100%; transform: rotate(-8deg); }
+.hero > .leaf { position: absolute; z-index: 0; fill: rgba(255, 255, 255, .2); transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.hero > .l1 { width: 54px; right: 118px; bottom: -6px; }
+.hero > .l2 { width: 34px; right: 22px; bottom: 6px; animation-delay: -2s; fill: rgba(255, 255, 255, .28); }
+.hero > .l3 { width: 26px; left: 46%; top: 8px; animation-delay: -3.5s; }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+
+/* egzersiz: figür + adımlar */
+.card.ex { padding-bottom: 14px; }
+.card.ex > .task { border-bottom: 0; padding-top: 0; }
+.exbody { display: flex; gap: 14px; align-items: center; margin-top: 4px; }
+.fig { width: 132px; height: 132px; flex: none; border-radius: 18px; background: linear-gradient(160deg, var(--green-soft), var(--blue-soft)); }
+.fig line { stroke: var(--green); stroke-width: 6; stroke-linecap: round; }
+.fig .floor { stroke: var(--line-strong); stroke-width: 2; }
+.fig circle { fill: var(--blue); }
+.exbody ol { margin: 0; padding-left: 18px; font-size: .88rem; line-height: 1.4; }
+.exbody li { margin: 0 0 5px; }
+@media (max-width: 380px) { .exbody { flex-direction: column; align-items: stretch; } .fig { width: 100%; height: 150px; } }
 
 /* animasyonlar: sadece ekran değişince kartlar sırayla yükselir */
 .enter > * { animation: rise .55s var(--ease) both; }

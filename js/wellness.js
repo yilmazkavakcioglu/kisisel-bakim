@@ -36,9 +36,12 @@
       const total = KB.D.exercises.filter(e => done.includes(e.id)).reduce((s, e) => s + kcal(e), 0);
       return head + `<section class="card"><div class="row"><h2>Bugün</h2><span class="pill">🔥 ${total} kcal</span></div>
         <p class="muted">Kalori, kilona (${KB.weight()} kg) göre yaklaşık hesaplanır.</p></section>` +
-        KB.D.exercises.map(e => `<label class="card task ex ${done.includes(e.id) ? "done" : ""}">
-          <input type="checkbox" data-chg="extick" data-id="${e.id}" ${done.includes(e.id) ? "checked" : ""}>
-          <span><b>${KB.esc(e.n)}</b><small>${e.min} dk · ≈ ${kcal(e)} kcal</small><small>${KB.esc(e.how)}</small></span></label>`).join("");
+        `<p class="muted">Ağrı ya da baş dönmesi hissedersen dur. Sağlık sorunun varsa başlamadan önce doktoruna danış.</p>` +
+        KB.D.exercises.map(e => `<section class="card ex ${done.includes(e.id) ? "done" : ""}">
+          <label class="task ${done.includes(e.id) ? "done" : ""}">
+            <input type="checkbox" data-chg="extick" data-id="${e.id}" ${done.includes(e.id) ? "checked" : ""}>
+            <span><b>${KB.esc(e.n)}</b><small>${e.min} dk · ≈ ${kcal(e)} kcal</small></span></label>
+          <div class="exbody">${KB.fig(e.id)}<ol>${(e.steps || [e.how]).map(s => `<li>${KB.esc(s)}</li>`).join("")}</ol></div></section>`).join("");
     },
   };
 
