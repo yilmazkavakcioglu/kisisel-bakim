@@ -3,14 +3,15 @@
 (function () {
   let tab = "st", sensor = null;
   const kcal = e => KB.exKcal(e);
+  const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",");
   const stepKcal = n => KB.stepKcal(n);
   const goal = () => parseInt(KB.S.settings.stepGoal) || 8000;
 
   KB.views.well = {
     label: "Hareket", icon: "👟",
     render() {
-      const tabs = [["st", "Adım"], ["ex", "Egzersiz"], ["dt", "Detoks"]];
-      const head = `<header><h1>Hareket ve Su</h1></header><div class="seg">${tabs.map(([k, l]) =>
+      const tabs = [["st", "👟 Adım"], ["ex", "💪 Egzersiz"], ["dt", "🍋 Detoks"]];
+      const head = KB.head("well", "Hareket ve Su", "Adım, egzersiz ve detoks suları") + `<div class="seg">${tabs.map(([k, l]) =>
         `<button class="${tab === k ? "on" : ""}" data-act="wtab" data-v="${k}">${l}</button>`).join("")}</div>`;
       if (tab === "dt") {
         return head + `<p class="muted">${KB.esc(KB.D.detoxNote)}</p>` + KB.D.detox.map(r => `
@@ -18,7 +19,8 @@
           <ul>${r.i.map(x => `<li>${KB.esc(x)}</li>`).join("")}</ul><p>${KB.esc(r.s)}</p>
           ${r.b ? `<div class="why"><b>Neye iyi gelir</b><p>${KB.esc(r.b)}</p></div>` : ""}
           ${r.r ? `<div class="why"><b>Ne beklemeli</b><p>${KB.esc(r.r)}</p></div>` : ""}
-          ${r.u ? `<div class="why warn"><b>Dikkat</b><p>${KB.esc(r.u)}</p></div>` : ""}</section>`).join("");
+          ${r.w ? `<div class="why"><b>Şişkinlik ve su tutulumu hissi</b><p>${KB.esc(r.w)}</p></div>` : ""}
+          ${r.u ?`<div class="why warn"><b>Dikkat</b><p>${KB.esc(r.u)}</p></div>` : ""}</section>`).join("");
       }
       if (tab === "st") {
         const n = KB.day().steps || 0, g = goal(), pct = Math.min(100, (n / g) * 100);
@@ -38,17 +40,25 @@
       const done = KB.day().ex;
       const total = KB.D.exercises.filter(e => done.includes(e.id)).reduce((s, e) => s + kcal(e), 0);
       return head + `<section class="card"><div class="row"><h2>Bugün</h2><span class="pill">🔥 ${total} kcal</span></div>
-        <p class="muted">Kalori; boy, kilo ve yaşından hesaplanan dinlenme enerjine göre, hareketin eklediği yaklaşık değerdir. Setler arası dinlenme de hesaba katıldı.${KB.S.profile.age ? "" : " Yaşını Profil'e girersen daha doğru olur."}</p></section>` +
+        <p class="muted">Kalori; boy, kilo ve yaşından hesaplanan enerjine, set ve dinlenme sürelerine göre yaklaşık hesaplanır (dinlenme dahil toplam). Plank gibi tutuş hareketleri az kalori yakar; daha fazlası için set sayısını artır ya da zıplama gibi kardiyo hareketlerine ağırlık ver.${KB.S.profile.age ? "" : " Yaşını Profil'e girersen daha doğru olur."}</p></section>` +
         `<p class="muted">Ağrı ya da baş dönmesi hissedersen dur. Sağlık sorunun varsa başlamadan önce doktoruna danış.</p>` +
         KB.D.exercises.map(e => `<section class="card ex ${done.includes(e.id) ? "done" : ""}">
           <label class="task ${done.includes(e.id) ? "done" : ""}">
             <input type="checkbox" data-chg="extick" data-id="${e.id}" ${done.includes(e.id) ? "checked" : ""}>
-            <span><b>${KB.esc(e.n)}</b><small>${e.min} dk · ≈ ${kcal(e)} kcal</small></span></label>
-          <div class="exbody">${KB.fig(e.id)}<ol>${(e.steps || [e.how]).map(s => `<li>${KB.esc(s)}</li>`).join("")}</ol></div></section>`).join("");
+            <span><b>${KB.esc(e.n)}</b><small>${KB.esc(e.plan)}</small><small>Toplam ≈ ${fmt(KB.exMin(e))} dk · ≈ ${kcal(e)} kcal</small></span></label>
+          <div class="exbody">${KB.fig(e.id)}<ol>${(e.steps || [e.how]).map(s => `<li>${KB.esc(s)}</li>`).join("")}</ol></div>
+          <div class="setrow"><span>Set sayısı</span><button class="round sm" data-act="exset" data-id="${e.id}" data-d="-1" aria-label="Set azalt">−</button>
+          <b>${KB.exSets(e)}</b><button class="round sm" data-act="exset" data-id="${e.id}" data-d="1" aria-label="Set artır">+</button></div></section>`).join("");
     },
   };
 
   KB.act.wtab = d => { tab = d.v; KB.render(); };
+  KB.act.exset = d => {
+    const e = KB.D.exercises.find(x => x.id === d.id);
+    if (!e) return;
+    (KB.S.exSets ??= {})[d.id] = Math.min(6, Math.max(1, KB.exSets(e) + Number(d.d)));
+    KB.save(); KB.render();
+  };
   KB.act.extick = d => {
     const a = KB.day().ex, i = a.indexOf(d.id);
     i >= 0 ? a.splice(i, 1) : a.push(d.id);

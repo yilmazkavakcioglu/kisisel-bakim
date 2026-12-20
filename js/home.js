@@ -12,7 +12,7 @@
       const groups = ["Sabah", "Akşam", "Haftalık bakım"].map(g => {
         const items = tasks.filter(t => t.g === g);
         if (!items.length) return "";
-        return `<h3>${g}</h3>` + items.map(t => `
+        return `<h3>${{ "Sabah": "🌅 Sabah", "Akşam": "🌙 Akşam", "Haftalık bakım": "✨ Haftalık bakım" }[g]}</h3>` + items.map(t => `
           <label class="task ${day.tasks.includes(t.id) ? "done" : ""}">
             <input type="checkbox" data-chg="tick" data-id="${t.id}" ${day.tasks.includes(t.id) ? "checked" : ""}>
             <span>${KB.esc(t.t)}${t.d ? `<small>${KB.esc(t.d)}</small>` : ""}</span></label>`).join("");
@@ -20,19 +20,19 @@
       const cups = Array.from({ length: WATER_GOAL }, (_, i) =>
         `<div class="cup ${i < day.water ? "on" : ""}" data-cup="c${i}"></div>`).join("");
       return `
-        <header class="hero"><div><h1>Merhaba${S.profile.name ? " " + KB.esc(S.profile.name) : ""}</h1>
+        <header class="hero"><div><h1>Merhaba${S.profile.name ? " " + KB.esc(S.profile.name) : ""} <span class="em wave">👋</span></h1>
           <p class="muted">${now.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })} · ${sk.n} cilt</p>
           <span class="pill glass">🔥 ${KB.streak()} gün seri</span></div>
           ${KB.ring("day", pct, pct + "%")}${LEAF.replace("LEAF", "leaf l1")}${LEAF.replace("LEAF", "leaf l2")}${LEAF.replace("LEAF", "leaf l3")}</header>
         <div id="banner" class="banner" hidden></div>
         <section class="card">
-          <div class="row"><h2>Bugünün bakımı</h2><span class="pill">${pr.n} / ${pr.total}</span></div>
+          <div class="row"><h2>🧼 Bugünün bakımı</h2><span class="pill">${pr.n} / ${pr.total}</span></div>
           ${KB.bar("day", pct)}${groups}</section>
-        <section class="card"><div class="row"><h2>Su</h2><span class="muted">${day.water} / ${WATER_GOAL} bardak</span></div>
+        <section class="card"><div class="row"><h2>💧 Su</h2><span class="muted">${day.water} / ${WATER_GOAL} bardak</span></div>
           <div class="cups">${cups}</div>
           <div class="water"><button class="round" data-act="water" data-d="-1" aria-label="Azalt">−</button>
           <button class="round" data-act="water" data-d="1" aria-label="Artır">+</button></div></section>
-        <section class="card tip"><h3>Günün ipucu</h3><p>${KB.esc(KB.D.tips[doy % KB.D.tips.length])}</p></section>`;
+        <section class="card tip"><h3>💡 Günün ipucu</h3><p>${KB.esc(KB.D.tips[doy % KB.D.tips.length])}</p></section>`;
     },
     after() { KB.rem.tick(); },
   };

@@ -9,7 +9,13 @@
   KB.age = () => parseInt(S.profile.age) || 30;
   KB.height = () => parseFloat(S.profile.height) || 175;
   KB.rmr = () => 10 * KB.weight() + 6.25 * KB.height() - 5 * KB.age() + 5; // kcal/gün
-  KB.exKcal = e => Math.round(Math.max(0, e.met - 1) * (KB.rmr() / 24) * ((e.min * (e.eff || 1)) / 60));
+  // Egzersiz: set × (çalışma + dinlenme). Çalışma süresi MET ile, dinlenme ~1,5 MET ile hesaplanır (toplam kalori, dinlenme dahil).
+  KB.exSets = e => (S.exSets && S.exSets[e.id]) || e.sets;
+  KB.exMin = e => { const n = KB.exSets(e); return (n * e.work + (n - 1) * e.rest) / 60; };
+  KB.exKcal = e => {
+    const n = KB.exSets(e), work = (n * e.work) / 60, rest = ((n - 1) * e.rest) / 60;
+    return Math.round((KB.rmr() / 1440) * (e.met * work + 1.5 * rest));
+  };
   // Adım: adım boyu ≈ boy × 0,415; yürüyüşün net maliyeti ≈ 0,5 kcal/kg/km
   KB.stepKm = n => n * (0.415 * KB.height()) / 100000;
   KB.stepKcal = n => Math.round(KB.stepKm(n) * KB.weight() * 0.5);
@@ -64,8 +70,15 @@
   KB.dueReminders = () => {
     const now = new Date(), hm = KB.hm(now), day = KB.day(), st = S.settings, out = [];
     if (KB.careDays().includes(now.getDay()) && hm >= st.time && !KB.progress(now).all) {
-      out.push({ key: "care", msg: "Bugün bakım günü: rutinini tamamla." });
+      const w = KB.D.weekly[now.getDay()], off = (w.skip || []).includes(KB.skin());
+      out.push({ key: "care", msg: "Bugün bakım günü: rutinini tamamla" + (off ? "." : `, ek olarak "${w.t}".`) });
     }
+    // Yaklaşan son kullanma tarihleri (14 gün içinde ya da geçmiş)
+    (S.products || []).forEach(p => {
+      if (!p.exp) return;
+      const left = Math.ceil((new Date(p.exp + "T00:00") - now) / 864e5);
+      if (left <= 14) out.push({ key: "exp" + p.id, msg: left < 0 ? `${p.name}: son kullanma tarihi geçti, değiştir.` : `${p.name}: son kullanma tarihine ${left} gün kaldı.` });
+    });
     if (hm >= st.brushAM && !day.tasks.includes("bAM")) out.push({ key: "bAM", msg: "Sabah diş fırçalama zamanı." });
     if (hm >= st.brushPM && !day.tasks.includes("bPM")) out.push({ key: "bPM", msg: "Akşam diş fırçalama zamanı." });
     return out;

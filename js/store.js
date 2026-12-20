@@ -8,6 +8,8 @@ window.KB = { views: {}, act: {}, D: {} };
     log: {},      // { "2026-12-20": { tasks:[], water:0, ex:[], oral:[] } }
     month: {},    // { "2026-12": [taskId,...] }
     weights: {},  // { "2026-12": 78 }
+    products: [], // { id, name, exp:"2027-03-01" }  (foto: IndexedDB, id "pr"+id)
+    exSets: {},   // { e2: 4 } egzersiz başına seçilen set sayısı
     rem: { date: "", sent: [] },
   };
   let S = null;
@@ -42,14 +44,17 @@ window.KB = { views: {}, act: {}, D: {} };
     });
   };
   KB.photos = {
-    all: async () => (await run("readonly", s => s.getAll())).sort((a, b) => b.id - a.id),
+    all: async () => (await run("readonly", s => s.getAll())).filter(p => p.kind !== "product").sort((a, b) => b.id - a.id),
+    allRaw: () => run("readonly", s => s.getAll()),   // yedek için: ürün fotoğrafları dahil
+    get: id => run("readonly", s => s.get(id)),
     add: p => run("readwrite", s => s.put(p)),
     del: id => run("readwrite", s => s.delete(id)),
+    clear: () => run("readwrite", s => s.clear()),
     // Fotoğrafı küçültüp JPEG data URL'e çevirir (depolamayı şişirmemek için)
-    shrink: file => new Promise((res, rej) => {
+    shrink: (file, max = 800) => new Promise((res, rej) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
-        const k = Math.min(1, 800 / Math.max(img.width, img.height));
+        const k = Math.min(1, max / Math.max(img.width, img.height));
         const c = document.createElement("canvas");
         c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);

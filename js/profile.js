@@ -13,17 +13,17 @@
     render() {
       const p = KB.S.profile, s = KB.S.settings, notifOK = "Notification" in window && Notification.permission === "granted";
       const f = (g, k, label, type, extra = "") => `<label>${label}<input type="${type}" ${extra} value="${KB.esc((g === "p" ? p : s)[k])}" data-chg="field" data-g="${g}" data-k="${k}"></label>`;
-      return `<header><h1>Profil</h1></header>
-        <section class="card"><h2>Bilgilerim</h2>${f("p", "name", "Ad", "text")}${f("p", "height", "Boy (cm)", "number", 'inputmode="numeric"')}
+      return KB.head("me", "Profil", "Bilgilerin ve ayarların") + `
+        <section class="card"><h2>🙂 Bilgilerim</h2>${f("p", "name", "Ad", "text")}${f("p", "height", "Boy (cm)", "number", 'inputmode="numeric"')}
           ${f("p", "weight", "Kilo (kg)", "number", 'inputmode="decimal"')}${f("p", "age", "Yaş (kalori hesabını daha doğru yapar)", "number", 'inputmode="numeric"')}<p id="bmi" class="muted">${bmi()}</p>
           <p>Cilt tipin: <b>${KB.D.skins[KB.skin()].n}</b></p>
           <button class="btn sm ghost" data-act="retake">Cilt testini yeniden yap</button></section>
-        <section class="card"><h2>Görünüm</h2>
+        <section class="card"><h2>🎨 Görünüm</h2>
           <label>Tema<select data-chg="field" data-g="s" data-k="theme">
             <option value="auto" ${s.theme === "auto" ? "selected" : ""}>Otomatik (telefon ayarına göre)</option>
             <option value="light" ${s.theme === "light" ? "selected" : ""}>Açık</option>
             <option value="dark" ${s.theme === "dark" ? "selected" : ""}>Koyu</option></select></label></section>
-        <section class="card"><h2>Hatırlatıcılar</h2>
+        <section class="card"><h2>⏰ Hatırlatıcılar</h2>
           <label>Bakım hatırlatma sıklığı<select data-chg="field" data-g="s" data-k="freq">
             <option value="2x" ${s.freq === "2x" ? "selected" : ""}>Haftada 2 kez (Sal, Cum)</option>
             <option value="3x" ${s.freq === "3x" ? "selected" : ""}>Haftada 3 kez (Pzt, Çar, Cum)</option>
@@ -32,6 +32,10 @@
           ${f("s", "stepGoal", "Günlük adım hedefi", "number", 'inputmode="numeric"')}
           <button class="btn sm" data-act="notif">${notifOK && s.notif ? "Bildirimler açık ✓" : "Bildirimleri aç"}</button>
           <p class="muted">Bildirimler uygulama açıkken gelir. Kapalıyken bildirim için uygulamanın telefona kurulabilir hale getirilmesi gerekir.</p></section>
+        <section class="card"><h2>💾 Yedekleme</h2>
+          <p class="muted">Verilerin ve fotoğrafların sadece bu cihazda duruyor. Düzenli yedek al; telefon değiştirirsen yedekten geri yükleyebilirsin.</p>
+          <div class="inline"><button class="btn sm" data-act="backup">Yedeği indir</button>
+          <label class="btn sm ghost file" style="margin:0">Geri yükle<input type="file" accept="application/json,.json" hidden data-chg="restore"></label></div></section>
         <section class="card"><button class="btn sm ghost danger" data-act="reset">Tüm verileri sıfırla</button></section>`;
     },
   };

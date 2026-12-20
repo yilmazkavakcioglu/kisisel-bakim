@@ -124,14 +124,17 @@ ol, ul { margin: 4px 0 8px; padding-left: 20px; } li { margin: 3px 0; }
 nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 496px; margin: 0 auto; display: flex; padding: 6px;
   background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); z-index: 5; }
 nav button { flex: 1; border: 0; background: none; padding: 7px 2px; border-radius: 20px; font-size: .66rem; color: var(--muted); cursor: pointer; transition: background .25s, color .25s; }
-nav svg { width: 24px; height: 24px; display: block; margin: 0 auto 2px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.ni { position: relative; display: grid; place-items: center; width: 42px; height: 38px; margin: 0 auto 2px; transition: transform .3s var(--ease); }
+.ni::before { content: ""; position: absolute; inset: 0; border-radius: 15px; background: var(--c); opacity: .2; transition: opacity .25s; }
+.ni i { position: relative; font-style: normal; font-size: 1.5rem; line-height: 1; }
 nav button.on { color: var(--green-ink); background: var(--green-soft); font-weight: 600; }
-nav button.on svg { transform: translateY(-1px) scale(1.15); }
+nav button.on .ni { transform: translateY(-3px) scale(1.12); }
+nav button.on .ni::before { opacity: .42; }
+nav button.on .ni i { animation: bob 1.8s ease-in-out infinite; }
 
 .toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); background: linear-gradient(135deg, var(--btn-a), var(--btn-b)); color: #fff; padding: 12px 20px; border-radius: 18px; box-shadow: var(--shadow); z-index: 20; font-weight: 600; animation: toast 2.8s var(--ease) both; white-space: nowrap; }
 
 /* yaprak süsleri: kart başlıklarında ve ana ekran kartında */
-.card > h2::before, .card > .row > h2::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--green); border-radius: 0 100% 0 100%; transform: rotate(-8deg); }
 .hero > .leaf { position: absolute; z-index: 0; fill: var(--leaf); transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
 .hero > .l1 { width: 54px; right: 118px; bottom: -6px; }
 .hero > .l2 { width: 34px; right: 22px; bottom: 6px; animation-delay: -2s; }
@@ -149,6 +152,36 @@ nav button.on svg { transform: translateY(-1px) scale(1.15); }
 .exbody ol { margin: 0; padding-left: 18px; font-size: .88rem; line-height: 1.4; }
 .exbody li { margin: 0 0 5px; }
 @media (max-width: 380px) { .exbody { flex-direction: column; align-items: stretch; } .fig { width: 100%; height: 150px; } }
+
+/* renkli, hareketli sayfa başlığı ve emojiler */
+.ph { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+.ph::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, var(--c), transparent 75%); opacity: .2; }
+.ph > * { position: relative; }
+.ph h1 { background: none; color: var(--ink); -webkit-text-fill-color: var(--ink); font-size: 1.45rem; }
+.ph .muted { margin: 2px 0 0; }
+.em { display: inline-block; animation: bob 2.6s ease-in-out infinite; }
+.em.big { font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .12)); }
+.em.wave { animation: wave 2.2s ease-in-out infinite; transform-origin: 70% 80%; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+/* kilo grafiği, ürün rafı, set ayarı */
+.chart { width: 100%; height: auto; margin-top: 8px; }
+.chart text { font-size: 8px; fill: var(--muted); }
+.chart .gl { stroke: var(--line); stroke-width: 1; }
+.chart .ln { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--ease) forwards; }
+.chart circle { fill: var(--card); stroke: var(--blue); stroke-width: 2.5; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pill.bad { background: var(--danger-bg); color: var(--danger-ink); } .pill.warn { background: #fff1d6; color: #8a5a00; }
+[data-theme="dark"] .pill.warn { background: #3d3217; color: #ffd27a; }
+.prod { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pimg { width: 52px; height: 52px; flex: none; border-radius: 14px; background: var(--green-soft); display: grid; place-items: center; font-size: 1.6rem; overflow: hidden; }
+.pimg img { width: 100%; height: 100%; object-fit: cover; }
+.pi { flex: 1; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.prodform { margin-top: 12px; }
+.setrow { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.setrow b { min-width: 18px; text-align: center; color: var(--ink); font-size: 1.1rem; }
+.round.sm { width: 34px; height: 34px; font-size: 1.1rem; }
 
 /* detoks: neye iyi gelir / ne beklemeli, özel bakım satırları */
 .why { background: var(--green-soft); border-radius: 14px; padding: 9px 12px; margin-top: 8px; }

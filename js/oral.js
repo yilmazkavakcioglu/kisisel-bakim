@@ -14,12 +14,12 @@
           <span>${KB.esc(o.t)}<small>${KB.esc(o.d)}</small></span></label>
           <span class="pill ${ok ? "ok" : ""}">${c}/${o.target}</span></div>`;
       }).join("");
-      return `<header><h1>Ağız Bakımı</h1></header>
-        <section class="card"><h2>Bugünkü fırçalama</h2>${b("bAM", "Sabah fırçalama", st.brushAM)}${b("bPM", "Akşam fırçalama", st.brushPM)}
+      return KB.head("oral", "Ağız Bakımı", "Günde 2 kez, 2 dakika") + `
+        <section class="card"><h2>🪥 Bugünkü fırçalama</h2>${b("bAM", "Sabah fırçalama", st.brushAM)}${b("bPM", "Akşam fırçalama", st.brushPM)}
           <p class="muted">Günde 2 kez, 2 dakika. Saatleri Profil'den değiştirebilirsin.</p></section>
-        <section class="card"><h2>Bu haftanın hedefleri</h2>${weekly}
+        <section class="card"><h2>🎯 Bu haftanın hedefleri</h2>${weekly}
           <p class="muted">Bugün yaptıklarını işaretle, hafta Pazartesi sıfırlanır.</p></section>
-        <section class="card"><h2>Öneriler</h2><ul>${KB.D.oralTips.map(t => `<li>${KB.esc(t)}</li>`).join("")}</ul></section>`;
+        <section class="card"><h2>💡 Öneriler</h2><ul>${KB.D.oralTips.map(t => `<li>${KB.esc(t)}</li>`).join("")}</ul></section>`;
     },
   };
   KB.act.otick = d => {

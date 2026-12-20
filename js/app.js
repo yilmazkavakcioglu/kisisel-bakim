@@ -16,15 +16,14 @@
 
   KB.go = v => { cur = v; scrollTo(0, 0); KB.render(); };
 
-  // Alt menü simgeleri (satır çizgili SVG)
-  const ICONS = {
-    home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
-    plan: '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-    track: '<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
-    well: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-    oral: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
-    me: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  // Sekme bilgileri: emoji + vurgu rengi (alt menü ve sayfa başlığı kullanır)
+  KB.TAB = {
+    home: { e: "☀️", c: "#ffb23f" }, plan: { e: "🗓️", c: "#5ea6ff" }, track: { e: "📈", c: "#ff7ab8" },
+    well: { e: "👟", c: "#3fd08c" }, oral: { e: "🦷", c: "#4cd0e6" }, me: { e: "😊", c: "#a98aff" },
   };
+  // Renkli, hareketli emojili sayfa başlığı
+  KB.head = (tab, title, sub) => `<header class="ph" style="--c:${KB.TAB[tab].c}"><span class="em big">${KB.TAB[tab].e}</span>
+    <div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div></header>`;
 
   // Animasyonlu ilerleme: halka ve çubuk, önceki değerden yenisine akar
   KB.prev = {};
@@ -55,7 +54,7 @@
     if (!KB.S.profile.done) { KB.onboard(app); app.firstElementChild.classList.add("enter"); shown = null; return; }
     const v = KB.views[cur];
     app.innerHTML = `<main class="${shown !== cur ? "enter" : ""}">${v.render()}</main><nav>${order.map(k =>
-      `<button class="${k === cur ? "on" : ""}" data-act="go" data-v="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${KB.views[k].label}</button>`).join("")}</nav>`;
+      `<button class="${k === cur ? "on" : ""}" data-act="go" data-v="${k}"><span class="ni" style="--c:${KB.TAB[k].c}"><i>${KB.TAB[k].e}</i></span>${KB.views[k].label}</button>`).join("")}</nav>`;
     shown = cur;
     scrollTo(0, y);
     if (KB.pop) {

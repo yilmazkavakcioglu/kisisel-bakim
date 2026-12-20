@@ -17,6 +17,8 @@ Erkekler için bakım uygulaması. Düz HTML/CSS/JS, derleme yok. Kullanıcı T�
 ## Test
 `python -m http.server 8765 --bind 127.0.0.1` ile sun, tarayıcıda dene, işin bitince sunucuyu kapat.
 Telefon boyutu için 375x812 görünümü kullan. Konsolda hata olmamalı.
+Tarayıcı paneli eski JS dosyasını önbellekten gösterebilir ("X is not a function" gibi hayalet hatalar): sunucuyu `Cache-Control: no-store` başlığıyla başlat ya da sayfayı yeniledikten sonra kontrol et.
+Yeni `js/` dosyası eklenirse `index.html` ve `sw.js` listesine ekle; her yayında `sw.js` içindeki `CACHE` adını artır.
 
 ## Git
 - Commit'i iş bitince yerelde at; GitHub'a `git push` için **her seferinde kullanıcıdan onay al**.
