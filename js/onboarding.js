@@ -5,7 +5,7 @@
   KB.onboard = function (root) {
     const q = KB.D.quiz;
     if (step === -1) {
-      root.innerHTML = `<main class="center"><h1>Kişisel Bakım</h1>
+      root.innerHTML = `<main class="center"><div class="logo">🌿</div><h1>Kişisel Bakım</h1>
         <p class="muted">Cilt tipini 5 kısa soruyla belirleyelim, sana özel haftalık bakım planı hazırlayalım.</p>
         <button class="btn" data-act="obStart">Başlayalım</button></main>`;
     } else if (step < q.length) {

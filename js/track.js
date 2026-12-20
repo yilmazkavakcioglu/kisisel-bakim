@@ -9,7 +9,7 @@
         .map(k => `<span class="pill">${k.slice(5)}/${k.slice(2, 4)}: ${KB.esc(S.weights[k])} kg</span>`).join(" ");
       return `<header><h1>Aylık Takip</h1><p class="muted">${new Date().toLocaleDateString("tr-TR", { month: "long", year: "numeric" })}</p></header>
         <section class="card"><div class="row"><h2>Bu ayın bakımları</h2><span class="pill">${n}/${tot}</span></div>
-          <div class="progress"><div style="width:${(n / tot) * 100}%"></div></div>
+          ${KB.bar("month", Math.round((n / tot) * 100))}
           ${KB.D.monthly.map(t => `<label class="task ${done.includes(t.id) ? "done" : ""}">
             <input type="checkbox" data-chg="mtick" data-id="${t.id}" ${done.includes(t.id) ? "checked" : ""}>
             <span>${KB.esc(t.t)}</span></label>`).join("")}</section>

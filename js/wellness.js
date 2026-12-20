@@ -21,7 +21,7 @@
         const n = KB.day().steps || 0, g = goal(), pct = Math.min(100, (n / g) * 100);
         return head + `<section class="card center-t"><div class="big">${n.toLocaleString("tr-TR")}</div>
           <p class="muted">adım · hedef ${g.toLocaleString("tr-TR")}</p>
-          <div class="progress"><div style="width:${pct}%"></div></div>
+          ${KB.bar("steps", Math.round(pct))}
           <p class="muted">≈ ${(n * 0.00075).toFixed(1)} km · ≈ ${stepKcal(n)} kcal</p>
           <div class="chips"><button class="btn sm ghost" data-act="steps" data-d="-100">−100</button>
           <button class="btn sm" data-act="steps" data-d="100">+100</button>
