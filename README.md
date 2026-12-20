@@ -1,7 +1,17 @@
-# Kişisel Bakım
+﻿# Kişisel Bakım
 
-Günlük kişisel bakım rutinini, su tüketimini ve serini takip eden basit web uygulaması.
-Veriler tarayıcıda (localStorage) saklanır; sunucu gerekmez.
+Erkekler için kişisel bakım uygulaması: cilt tipi testi, haftalık bakım seti, aylık takip,
+fotoğraf günlüğü, ağız bakımı, detoks suları ve basit egzersizler.
+Veriler tarayıcıda saklanır (localStorage + IndexedDB); sunucu gerekmez.
 
 ## Çalıştırma
 `index.html` dosyasını tarayıcıda aç.
+
+## Yapı
+- `js/data.js` tüm içerik (rutinler, tarifler, egzersizler, ipuçları). İçerik eklemek için bu dosya yeterli.
+- `js/store.js` durum ve fotoğraf deposu, `js/core.js` görev/seri/hatırlatıcı mantığı.
+- `js/*.js` geri kalanı: her ekran ayrı dosya (home, plan, track, wellness, oral, profile).
+- `css/style.css` tema (yeşil-mavi tonlar, renkler en üstteki değişkenlerde).
+
+## Bilinen sınırlar
+Hatırlatıcılar uygulama açıkken çalışır. Kapalıyken bildirim için PWA/sunucu gerekir.
